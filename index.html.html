@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CricketXtreme</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#040404;
+overflow:hidden;
+height:100vh;
+color:white;
+position:relative;
+}
+
+/* Animated Background */
+
+.background{
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top,#181818,#050505 65%);
+overflow:hidden;
+z-index:-100;
+}
+
+/* Smoke */
+
+.smoke{
+position:absolute;
+width:900px;
+height:900px;
+border-radius:50%;
+filter:blur(130px);
+opacity:.30;
+animation:drift 20s linear infinite alternate;
+}
+
+.orange{
+background:#ff7b00;
+top:-280px;
+left:-260px;
+}
+
+.white{
+background:white;
+top:35%;
+left:30%;
+animation-duration:25s;
+}
+
+.green{
+background:#00d64f;
+bottom:-300px;
+right:-250px;
+animation-duration:18s;
+}
+
+@keyframes drift{
+
+0%{
+transform:translate(0,0) scale(1);
+}
+
+50%{
+transform:translate(140px,-80px) scale(1.15);
+}
+
+100%{
+transform:translate(-120px,120px) scale(.9);
+}
+
+}
+
+/* Moving Light Rays */
+
+.light{
+position:absolute;
+width:180%;
+height:180%;
+left:-40%;
+top:-40%;
+background:
+conic-gradient(
+transparent,
+rgba(255,255,255,.05),
+transparent,
+rgba(255,255,255,.04),
+transparent);
+animation:spin 50s linear infinite;
+}
+
+@keyframes spin{
+
+from{
+transform:rotate(0deg);
+}
+
+to{
+transform:rotate(360deg);
+}
+
+}
+
+/* Tiny Glowing Particles */
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+box-shadow:
+0 0 12px white,
+0 0 20px white;
+animation:twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle{
+
+from{
+opacity:.15;
+transform:scale(.7);
+}
+
+to{
+opacity:1;
+transform:scale(1.4);
+}
+
+}
+
+/* Main Content */
+
+.container{
+position:absolute;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+width:90%;
+max-width:950px;
+padding:45px;
+text-align:center;
+
+background:rgba(255,255,255,.06);
+
+backdrop-filter:blur(18px);
+
+border:1px solid rgba(255,255,255,.12);
+
+border-radius:35px;
+
+box-shadow:
+0 0 40px rgba(0,255,170,.15),
+0 0 90px rgba(255,120,0,.08);
+}
+
+/* Logo */
+
+.logo{
+
+font-size:72px;
+
+font-weight:bold;
+
+letter-spacing:4px;
+
+background:linear-gradient(
+90deg,
+#ff8c00,
+white,
+#00d84f);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+text-shadow:
+0 0 25px rgba(255,255,255,.18);
+
+}
+
+/* Subtitle */
+
+.subtitle{
+
+margin-top:15px;
+
+font-size:22px;
+
+color:#dddddd;
+
+letter-spacing:2px;
+
+}
+
+/* Placeholder */
+
+.button-area{
+
+margin-top:45px;
+
+min-height:160px;
+
+}
+
+/* Decorative line */
+
+.line{
+
+margin:35px auto;
+
+width:220px;
+
+height:4px;
+
+border-radius:50px;
+
+background:linear-gradient(
+to right,
+orange,
+white,
+green);
+
+box-shadow:
+0 0 20px orange,
+0 0 20px green;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background">
+
+<div class="light"></div>
+
+<div class="smoke orange"></div>
+
+<div class="smoke white"></div>
+
+<div class="smoke green"></div>
+
+<!-- Stars -->
+
+<div class="star" style="top:8%;left:12%;"></div>
+<div class="star" style="top:16%;left:70%;"></div>
+<div class="star" style="top:80%;left:18%;"></div>
+<div class="star" style="top:63%;left:88%;"></div>
+<div class="star" style="top:40%;left:55%;"></div>
+<div class="star" style="top:28%;left:32%;"></div>
+<div class="star" style="top:77%;left:62%;"></div>
+<div class="star" style="top:13%;left:91%;"></div>
+<div class="star" style="top:90%;left:43%;"></div>
+
+</div>
+
+<div class="container">
+
+<div class="logo">
+🏏 CRICKETXTREME
+</div>
+
+<div class="subtitle">
+Every Ball • Every Story • Every Victory
+</div>
+
+<div class="line"></div>
+
+<div class="button-area">
+
+<div class="buttons">
+
+<a class="btn watch"
+href="https://youtube.com/@cricketxtremeog?si=qUbLChhmJCas1ZhT"
+target="_blank">
+▶ WATCH CHANNEL
+</a>
+
+<a class="btn subscribe"
+href="https://youtube.com/@cricketxtremeog?sub_confirmation=1"
+target="_blank">
+🔔 SUBSCRIBE
+</a>
+
+<button class="btn like"
+onclick="likeEffect()">
+👍 LIKE
+</button>
+
+</div>
+
+</div>
+
+</div>
+<style>
+
+/* ========================= */
+/* STADIUM LIGHTS */
+/* ========================= */
+
+.floodlight{
+position:absolute;
+width:550px;
+height:550px;
+border-radius:50%;
+filter:blur(120px);
+opacity:.16;
+pointer-events:none;
+animation:pulseLight 5s ease-in-out infinite;
+}
+
+.leftLight{
+left:-250px;
+top:-180px;
+background:#00d9ff;
+}
+
+.rightLight{
+right:-250px;
+top:-180px;
+background:#ffe082;
+animation-delay:2.5s;
+}
+
+@keyframes pulseLight{
+
+0%,100%{
+transform:scale(.95);
+opacity:.10;
+}
+
+50%{
+transform:scale(1.15);
+opacity:.23;
+}
+
+}
+
+/* ========================= */
+/* FLOATING CRICKET BALLS */
+/* ========================= */
+
+.ball{
+position:absolute;
+width:65px;
+height:65px;
+border-radius:50%;
+background:
+radial-gradient(circle at 30% 30%,
+#ff5f5f,
+#c40000 40%,
+#720000 75%,
+#2d0000 100%);
+box-shadow:
+0 0 18px rgba(255,60,60,.45),
+inset -8px -8px 14px rgba(0,0,0,.45);
+animation:rise linear infinite;
+}
+
+.ball:before{
+
+content:"";
+
+position:absolute;
+
+left:30px;
+
+top:2px;
+
+width:4px;
+
+height:60px;
+
+background:white;
+
+border-radius:50px;
+
+box-shadow:
+-6px 0 white,
+6px 0 white;
+
+}
+
+.ball:after{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+border-radius:50%;
+
+border:2px solid rgba(255,255,255,.12);
+
+}
+
+@keyframes rise{
+
+0%{
+transform:translateY(120vh) rotate(0deg);
+}
+
+100%{
+transform:translateY(-150px) rotate(720deg);
+}
+
+}
+
+/* Different Speeds */
+
+.ball1{
+left:6%;
+animation-duration:15s;
+}
+
+.ball2{
+left:21%;
+animation-duration:19s;
+width:82px;
+height:82px;
+}
+
+.ball3{
+left:38%;
+animation-duration:13s;
+}
+
+.ball4{
+left:54%;
+animation-duration:18s;
+width:72px;
+height:72px;
+}
+
+.ball5{
+left:72%;
+animation-duration:14s;
+}
+
+.ball6{
+left:90%;
+animation-duration:17s;
+width:78px;
+height:78px;
+}
+
+/* ========================= */
+/* GLOW PARTICLES */
+/* ========================= */
+
+.spark{
+position:absolute;
+width:5px;
+height:5px;
+background:white;
+border-radius:50%;
+box-shadow:
+0 0 12px white,
+0 0 25px cyan;
+animation:floatSpark linear infinite;
+opacity:.6;
+}
+
+@keyframes floatSpark{
+
+0%{
+transform:translateY(110vh);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+80%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+
+}
+
+</style>
+
+<!-- Stadium Lights -->
+
+<div class="floodlight leftLight"></div>
+<div class="floodlight rightLight"></div>
+
+<!-- Floating Cricket Balls -->
+
+<div class="ball ball1"></div>
+<div class="ball ball2"></div>
+<div class="ball ball3"></div>
+<div class="ball ball4"></div>
+<div class="ball ball5"></div>
+<div class="ball ball6"></div>
+
+<!-- Glowing Particles -->
+
+<div class="spark" style="left:5%;animation-duration:10s;"></div>
+<div class="spark" style="left:15%;animation-duration:8s;"></div>
+<div class="spark" style="left:24%;animation-duration:12s;"></div>
+<div class="spark" style="left:37%;animation-duration:9s;"></div>
+<div class="spark" style="left:49%;animation-duration:11s;"></div>
+<div class="spark" style="left:63%;animation-duration:8.5s;"></div>
+<div class="spark" style="left:76%;animation-duration:10.5s;"></div>
+<div class="spark" style="left:88%;animation-duration:9.5s;"></div>
+<div class="spark" style="left:96%;animation-duration:12.5s;"></div>
+<style>
+
+/* ========================= */
+/* PREMIUM BUTTONS */
+/* ========================= */
+
+.buttons{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+margin-top:30px;
+}
+
+.btn{
+position:relative;
+padding:18px 38px;
+font-size:20px;
+font-weight:bold;
+border:none;
+border-radius:60px;
+cursor:pointer;
+overflow:hidden;
+transition:.35s;
+color:white;
+letter-spacing:1px;
+text-decoration:none;
+display:inline-block;
+box-shadow:0 10px 35px rgba(0,0,0,.4);
+}
+
+.btn:before{
+content:"";
+position:absolute;
+top:-100%;
+left:-40%;
+width:40%;
+height:300%;
+background:rgba(255,255,255,.35);
+transform:rotate(25deg);
+transition:.7s;
+}
+
+.btn:hover:before{
+left:140%;
+}
+
+.watch{
+background:linear-gradient(135deg,#ff0000,#b80000);
+}
+
+.watch:hover{
+transform:translateY(-6px) scale(1.06);
+box-shadow:
+0 0 25px red,
+0 0 60px red;
+}
+
+.subscribe{
+background:linear-gradient(135deg,#00b84d,#00ff88);
+}
+
+.subscribe:hover{
+transform:translateY(-6px) scale(1.06);
+box-shadow:
+0 0 25px #00ff66,
+0 0 60px #00ff66;
+}
+
+.like{
+background:linear-gradient(135deg,#0066ff,#00c3ff);
+}
+
+.like:hover{
+transform:translateY(-6px) scale(1.06);
+box-shadow:
+0 0 25px cyan,
+0 0 60px cyan;
+}
+
+/* ========================= */
+/* CHANNEL CARD */
+/* ========================= */
+
+.channelCard{
+
+margin-top:35px;
+
+padding:25px;
+
+background:rgba(255,255,255,.06);
+
+border-radius:25px;
+
+border:1px solid rgba(255,255,255,.12);
+
+backdrop-filter:blur(15px);
+
+box-shadow:
+0 0 35px rgba(255,255,255,.08);
+
+}
+
+.channelName{
+
+font-size:42px;
+
+font-weight:bold;
+
+background:linear-gradient(
+90deg,
+orange,
+white,
+green);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+}
+
+.channelText{
+
+margin-top:15px;
+
+font-size:18px;
+
+color:#d8d8d8;
+
+line-height:1.8;
+
+}
+
+/* ========================= */
+/* MOUSE GLOW */
+/* ========================= */
+
+.cursorGlow{
+
+position:fixed;
+
+width:280px;
+
+height:280px;
+
+border-radius:50%;
+
+background:radial-gradient(circle,
+rgba(255,255,255,.12),
+transparent 70%);
+
+pointer-events:none;
+
+transform:translate(-50%,-50%);
+
+mix-blend-mode:screen;
+
+z-index:999;
+
+}
+
+</style>
+
+
+
+<div class="cursorGlow"></div>
+<div style="
+position:fixed;
+bottom:12px;
+left:50%;
+transform:translateX(-50%);
+font-family:Arial;
+font-size:15px;
+color:rgba(255,255,255,0.7);
+letter-spacing:1px;
+text-shadow:0 0 8px rgba(255,255,255,0.3);
+z-index:9999;
+pointer-events:none;
+">
+Made by <b>Vedant Kumar</b> for <b>Akshat Narayan</b>
+</div>
